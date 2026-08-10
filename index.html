@@ -9,24 +9,36 @@
 </head>
 <body>
 
-<div class="topbar">
-  <a href="https://www.immobilien-kaiserbaeder.de">
-    <img src="logo.png" alt="immobilien contor hasbargen" style="height:52px; width:auto; display:block;">
-  </a>
-  <div class="topbar-right">Kaiserb&auml;der &middot; Usedom</div>
+<header class="site-header">
+  <a href="https://www.immobilien-kaiserbaeder.de/"><img src="logo.png" alt="immobilien contor hasbargen"></a>
+  <nav>
+    <a href="https://www.immobilien-kaiserbaeder.de/">Startseite</a>
+    <a href="https://www.immobilien-kaiserbaeder.de/kaufen/">Kaufen</a>
+    <a href="https://www.immobilien-kaiserbaeder.de/verkaufen/">Verkaufen</a>
+    <a class="active" href="https://www.immobilien-kaiserbaeder.de/immobilien-kompass/">Immobilien-Kompass</a>
+    <a href="https://www.immobilien-kaiserbaeder.de/ueber-uns/">&Uuml;ber uns</a>
+    <a href="https://www.immobilien-kaiserbaeder.de/kontakt/">Kontakt</a>
+  </nav>
+  <a class="phone" href="tel:+493837880888">+49&thinsp;38378&thinsp;80888</a>
+</header>
+
+<div class="backlink-wrap">
+  <a class="backlink" href="https://www.immobilien-kaiserbaeder.de/"><span>&larr;</span> Zur&uuml;ck zur Hauptseite</a>
 </div>
 
-<div class="wrap">
+<main class="wrap">
 
-  <div class="eyebrow">Rendite-Rechner &middot; Ferienimmobilien Usedom</div>
-  <h1>Rechnet sich das?<br>Finde deine <span>Rendite.</span></h1>
-  <p class="intro">Zwei Minuten, ein paar Regler &ndash; und du siehst brutto, netto und &Uuml;berschuss deiner Ferienwohnung. Ehrliche Rendite, kein Verkaufsprospekt. Was dabei rauskommt, h&auml;ngt von deinem Plan ab. Also:</p>
+  <section class="title-section">
+    <div class="eyebrow">Rendite-Rechner &middot; Ferienimmobilien Usedom</div>
+    <h1>Rechnet sich das?<br><span>Finde deine Rendite.</span></h1>
+    <p>Zwei Minuten, ein paar Regler &ndash; und du siehst brutto, netto und &Uuml;berschuss deiner Ferienwohnung. Ehrliche Rendite, kein Verkaufsprospekt. Was dabei rauskommt, h&auml;ngt von deinem Plan ab. Also:</p>
+  </section>
 
   <!-- Schritt 1: Typ -->
-  <div class="block">
-    <div class="schritt">Schritt 1</div>
+  <section class="sec">
+    <div class="step">Schritt 1</div>
     <h2>Wie tickst du?</h2>
-    <div class="hint">Ehrlich antworten. Die Rechnung ist f&uuml;r alle gleich &ndash; aber das Ergebnis liest sich anders.</div>
+    <p class="secline">Ehrlich antworten. Die Rechnung ist f&uuml;r alle gleich &ndash; aber das Ergebnis liest sich anders.</p>
     <div class="typen" id="typen">
       <div class="typ" data-typ="urlaub">
         <div class="typ-titel">Hauptsache Urlaub</div>
@@ -41,22 +53,17 @@
         <div class="typ-text">Eigennutzung interessiert mich nicht. Ich will Rendite sehen.</div>
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="sperr-hinweis" id="sperr-hinweis">&#9650; Erst deinen Typ w&auml;hlen &ndash; dann geht&rsquo;s hier unten mit dem Rechnen los.</div>
 
   <div id="rechner" class="gesperrt">
 
-    <div class="block" style="padding-bottom:8px;">
-      <div class="schritt">Schritt 2</div>
-      <h2>Jetzt wird gerechnet</h2>
-      <div class="hint">Grobe Zahlen reichen. Alles rechnet sofort live mit.</div>
-    </div>
-
-    <!-- Die Wohnung -->
-    <div class="block">
+    <!-- Schritt 2: Die Wohnung -->
+    <section class="sec">
+      <div class="step">Schritt 2 &middot; Das Fundament</div>
       <h2>Die Wohnung</h2>
-      <div class="hint">Kaufpreis, Nebenkosten, Einrichtung &ndash; das Fundament.</div>
+      <p class="secline">Kaufpreis, Nebenkosten, Einrichtung &ndash; das Fundament.</p>
 
       <div class="feld">
         <div class="feld-kopf"><span class="feld-label">Kaufpreis</span></div>
@@ -64,7 +71,10 @@
       </div>
 
       <div class="feld">
-        <div class="feld-kopf"><span class="feld-label">Kaufnebenkosten</span><span class="feld-wert" id="w-nk">11 %</span></div>
+        <div class="feld-kopf">
+          <span class="feld-label">Kaufnebenkosten</span>
+          <span class="feld-wert" id="w-nk">11 %</span>
+        </div>
         <input type="range" id="nk" min="6" max="14" step="0.5" value="11">
         <div class="feld-sub">Grunderwerbsteuer (6&thinsp;% in MV), Notar, Grundbuch und Makler. 11&thinsp;% ist eine ehrliche Hausnummer.</div>
       </div>
@@ -74,38 +84,52 @@
         <input type="number" id="moebel" value="20000" step="1000" min="0">
         <div class="feld-sub">G&auml;ste buchen Fotos. Sparen an der Einrichtung kostet Buchungen.</div>
       </div>
-    </div>
+    </section>
 
-    <!-- Die Vermietung -->
-    <div class="block">
+    <!-- Schritt 3: Die Vermietung -->
+    <section class="sec">
+      <div class="step">Schritt 3 &middot; Hier entscheidet sich alles</div>
       <h2>Die Vermietung</h2>
-      <div class="hint">Hier entscheidet sich alles. Spiel mit den Reglern.</div>
+      <p class="secline">Spiel mit den Reglern &ndash; du siehst live, welcher Hebel was bewegt.</p>
 
       <div class="feld">
-        <div class="feld-kopf"><span class="feld-label">Preis pro Nacht</span><span class="feld-wert" id="w-nacht">120 &euro;</span></div>
+        <div class="feld-kopf">
+          <span class="feld-label">Preis pro Nacht</span>
+          <span class="feld-wert" id="w-nacht">120 &euro;</span>
+        </div>
         <input type="range" id="nachtpreis" min="60" max="300" step="5" value="120">
       </div>
 
       <div class="feld">
-        <div class="feld-kopf"><span class="feld-label">Vermietete N&auml;chte pro Jahr</span><span class="feld-wert" id="w-naechte">180</span></div>
+        <div class="feld-kopf">
+          <span class="feld-label">Vermietete N&auml;chte pro Jahr</span>
+          <span class="feld-wert" id="w-naechte">180</span>
+        </div>
         <input type="range" id="naechte" min="0" max="250" step="5" value="180">
         <div class="feld-sub" id="naechte-sub">180 N&auml;chte sind auf Usedom ein solider, realistischer Wert.</div>
       </div>
 
       <div class="feld">
-        <div class="feld-kopf"><span class="feld-label">Eigene Nutzung</span><span class="feld-wert" id="w-eigen">3 Wochen</span></div>
+        <div class="feld-kopf">
+          <span class="feld-label">Eigene Nutzung</span>
+          <span class="feld-wert" id="w-eigen">3 Wochen</span>
+        </div>
         <input type="range" id="eigen" min="0" max="10" step="1" value="3">
         <div class="feld-sub">Jede eigene Woche in der Saison sind N&auml;chte, die du nicht vermietest.</div>
       </div>
-    </div>
+    </section>
 
-    <!-- Die laufenden Kosten -->
-    <div class="block">
+    <!-- Schritt 4: Die laufenden Kosten -->
+    <section class="sec">
+      <div class="step">Schritt 4 &middot; Die vergisst man gern</div>
       <h2>Die laufenden Kosten</h2>
-      <div class="hint">Die vergisst man gern. Wir nicht.</div>
+      <p class="secline">Wir nicht.</p>
 
       <div class="feld">
-        <div class="feld-kopf"><span class="feld-label">Vermietservice / Agentur</span><span class="feld-wert" id="w-service">20 %</span></div>
+        <div class="feld-kopf">
+          <span class="feld-label">Vermietservice / Agentur</span>
+          <span class="feld-wert" id="w-service">20 %</span>
+        </div>
         <input type="range" id="service" min="0" max="35" step="1" value="20">
         <div class="feld-sub">Anteil vom Mietumsatz. 0&thinsp;% hei&szlig;t: Du machst Schl&uuml;ssel, W&auml;sche und G&auml;ste-WhatsApp selbst.</div>
       </div>
@@ -126,49 +150,55 @@
         <input type="number" id="ruecklage" value="2500" step="100" min="0">
         <div class="feld-sub">M&ouml;bel halten keine Ewigkeit &ndash; nach 8 bis 10 Jahren will die Wohnung frisch gemacht werden. Wer das nicht einplant, erlebt in Jahr acht eine &Uuml;berraschung.</div>
       </div>
-    </div>
+    </section>
 
-    <!-- Erfahrungswerte -->
-    <div class="erfahrung">
-      <strong>Keine Ahnung, was realistisch ist?</strong> Wir schon. Drei Jahrzehnte Kaiserb&auml;der hei&szlig;t: Wir kennen die echten Auslastungen, die echten Nachtpreise und die echten Nebenkosten &ndash; Stra&szlig;e f&uuml;r Stra&szlig;e. Bevor du hier mit Wunschzahlen rechnest: <a href="tel:+493837880888">Ruf kurz durch</a>, dann rechnen wir mit deinen.
+    <!-- Callout -->
+    <div class="callout">
+      <b>Keine Ahnung, was realistisch ist?</b> Wir schon. Drei Jahrzehnte Kaiserb&auml;der hei&szlig;t: Wir kennen die echten Auslastungen, die echten Nachtpreise und die echten Nebenkosten &ndash; Stra&szlig;e f&uuml;r Stra&szlig;e. Bevor du hier mit Wunschzahlen rechnest: <a href="tel:+493837880888">Ruf kurz durch</a>, dann rechnen wir mit deinen.
     </div>
 
     <!-- Ergebnis -->
     <div class="ergebnis">
-      <h2 id="erg-titel">Deine Berechnung</h2>
-      <div class="erg-zeile"><span>Gesamtinvestition</span><span class="erg-wert" id="e-invest">&ndash;</span></div>
-      <div class="erg-zeile"><span>Mieteinnahmen pro Jahr</span><span class="erg-wert" id="e-einnahmen">&ndash;</span></div>
-      <div class="erg-zeile"><span>Laufende Kosten pro Jahr</span><span class="erg-wert" id="e-kosten">&ndash;</span></div>
-      <div class="erg-zeile haupt"><span id="e-haupt-label">&Uuml;berschuss pro Jahr</span><span class="erg-wert" id="e-haupt">&ndash;</span></div>
-      <div class="erg-zeile"><span>Bruttomietrendite</span><span class="erg-wert" id="e-brutto">&ndash;</span></div>
-      <div class="erg-zeile"><span>Nettorendite</span><span class="erg-wert" id="e-netto">&ndash;</span></div>
-      <div class="erg-fazit" id="e-fazit"></div>
-      <div class="erg-steuer">Alle Werte vor Steuern und ohne Finanzierung. AfA, Zinsen und dein pers&ouml;nlicher Steuersatz k&ouml;nnen das Bild deutlich ver&auml;ndern &ndash; das rechnet dir dein Steuerberater. Ohne Gew&auml;hr, mit Verstand.</div>
-      <div style="text-align:center; margin-top:26px;">
-        <button class="btn-pdf" onclick="drucken()">Musterberechnung als PDF speichern &#9733;</button>
-        <div class="btn-pdf-hint">&Ouml;ffnet das Druckfenster &ndash; dort einfach &bdquo;Als PDF sichern&ldquo; w&auml;hlen.</div>
+      <div class="ergebnis-titel" id="erg-titel">Deine Berechnung</div>
+      <div class="erg-haupt-wert" id="e-haupt">&ndash;</div>
+      <div class="erg-status" id="erg-status">
+        <span id="e-haupt-label">&Uuml;berschuss pro Jahr</span>
+        <span class="erg-fazit" id="e-fazit"></span>
       </div>
+      <div class="erg-liste">
+        <div class="erg-zeile"><span>Gesamtinvestition</span><span class="erg-wert" id="e-invest">&ndash;</span></div>
+        <div class="erg-zeile"><span>Mieteinnahmen pro Jahr</span><span class="erg-wert" id="e-einnahmen">&ndash;</span></div>
+        <div class="erg-zeile"><span>Laufende Kosten pro Jahr</span><span class="erg-wert" id="e-kosten">&ndash;</span></div>
+        <div class="erg-zeile haupt"><span>Bruttomietrendite</span><span class="erg-wert" id="e-brutto">&ndash;</span></div>
+        <div class="erg-zeile haupt"><span>Nettorendite</span><span class="erg-wert" id="e-netto">&ndash;</span></div>
+      </div>
+      <div class="erg-steuer">Alle Werte vor Steuern und ohne Finanzierung. AfA, Zinsen und dein pers&ouml;nlicher Steuersatz k&ouml;nnen das Bild deutlich ver&auml;ndern &ndash; das rechnet dir dein Steuerberater. Ohne Gew&auml;hr, mit Verstand.</div>
+
+      <a class="cta" id="cta-mail" href="#">Gibt&rsquo;s das bei euch? &#9733;</a>
+      <button class="cta sekundaer" type="button" onclick="drucken()">Musterberechnung als PDF speichern &#9733;</button>
+      <div class="hint">Deine Zahlen reisen automatisch mit &ndash; nur noch senden.</div>
+      <div class="sign">Ich schau pers&ouml;nlich, was gerade passt. &ndash; Mathias Hasbargen</div>
+      <div class="disclaimer">Alle Werte vor Steuern und ohne Finanzierung. Unverbindliche Modellrechnung auf Basis deiner Annahmen &ndash; ohne Gew&auml;hr, mit Verstand.</div>
     </div>
 
   </div><!-- Ende #rechner -->
 
-  <div class="cta-bereich">
-    <a class="cta gold" id="cta-mail" href="#">Gibt&rsquo;s das bei euch? &#9733;</a>
-    <div class="cta-hinweis">Deine Zahlen reisen automatisch mit &ndash; nur noch senden.</div>
-    <div class="cta-signatur">Ich schau pers&ouml;nlich, was gerade passt. <strong>&ndash; Mathias Hasbargen</strong></div>
-    <div class="cta-suchprofil"><a href="https://suchprofil.immobilien-kaiserbaeder.de">Oder gleich ein Suchprofil anlegen &ndash; dann h&ouml;rst du von uns, bevor das Objekt online geht.</a></div>
-  </div>
-
   <div class="ps">PS: Papier ist geduldig, Regler auch. Die echten Zahlen f&uuml;r dein Wunschobjekt gibt&rsquo;s bei uns &ndash; kostenlos und ungesch&ouml;nt.</div>
 
-</div>
+  <div style="margin-top:24px; text-align:center;">
+    <a href="https://suchprofil.immobilien-kaiserbaeder.de" style="font-size:13px; color:var(--gold); font-weight:600;">Oder gleich ein Suchprofil anlegen &ndash; dann h&ouml;rst du von uns, bevor das Objekt online geht.</a>
+  </div>
+
+</main>
 
 <div id="druck"></div>
 
-<footer>
-  <div class="claim">Drei Jahrzehnte Usedom. Lokal. Direkt. Und anders.</div>
+<footer class="site-footer">
   immobilien contor hasbargen &middot; Seestra&szlig;e 16 &middot; 17429 Ostseebad Heringsdorf / OT Bansin<br>
-  <a href="tel:+493837880888">+49 38378 80888</a> &middot; <a href="mailto:info@immobilien-kaiserbaeder.de">info@immobilien-kaiserbaeder.de</a> &middot; <a href="https://www.immobilien-kaiserbaeder.de">www.immobilien-kaiserbaeder.de</a>
+  <a href="tel:+493837880888">+49&thinsp;38378&thinsp;80888</a> &middot;
+  <a href="mailto:info@immobilien-kaiserbaeder.de">info@immobilien-kaiserbaeder.de</a> &middot;
+  <a href="https://www.immobilien-kaiserbaeder.de">www.immobilien-kaiserbaeder.de</a>
+  <div class="claim">Drei Jahrzehnte Usedom. Lokal. Direkt. Und anders.</div>
 </footer>
 
 <script src="script.js"></script>
