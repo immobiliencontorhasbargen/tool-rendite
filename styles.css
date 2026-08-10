@@ -1,0 +1,450 @@
+/* ============================================================
+   immobilien contor hasbargen – Rendite-Rechner
+   Designsystem: Montserrat · Gold #C8A35A · Anthrazit #2F343A
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --gold:      #C8A35A;
+  --gold-dark: #a8823a;
+  --anthrazit: #2F343A;
+  --dark:      #1a1d21;
+  --bg:        #F5F5F3;
+  --card:      #ffffff;
+  --text:      #3a3a3a;
+  --grau:      #888888;
+  --rahmen:    #e0ddd8;
+  --radius:    10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'Montserrat', Arial, sans-serif;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--anthrazit);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar-right {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #8a8f96;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ── Layout ── */
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+
+/* ── Eyebrow & Headline ── */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 900;
+  color: var(--anthrazit);
+  margin-bottom: 18px;
+  letter-spacing: -0.5px;
+}
+h1 span { color: var(--gold); }
+.intro {
+  margin-bottom: 48px;
+  max-width: 580px;
+  color: #555;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ── Cards / Blocks ── */
+.block {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+.block h2 {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--anthrazit);
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 6px;
+}
+.block .hint {
+  font-size: 13px;
+  color: var(--grau);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+/* ── Schritt-Badge ── */
+.schritt {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--anthrazit);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+/* ── Sperre ── */
+#rechner { transition: opacity .3s ease; }
+#rechner.gesperrt { opacity: .3; pointer-events: none; user-select: none; }
+.sperr-hinweis {
+  border-left: 4px solid var(--gold);
+  background: var(--card);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--anthrazit);
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+
+/* ── Typ-Karten ── */
+.typen { display: flex; flex-direction: column; gap: 10px; }
+.typ {
+  border: 2px solid var(--rahmen);
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+  user-select: none;
+}
+.typ:hover {
+  border-color: var(--gold);
+  box-shadow: 0 4px 16px rgba(200,163,90,.15);
+}
+.typ.aktiv {
+  border-color: var(--anthrazit);
+  background: var(--anthrazit);
+}
+.typ .typ-titel {
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--anthrazit);
+}
+.typ.aktiv .typ-titel { color: var(--gold); }
+.typ .typ-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--grau);
+  margin-top: 5px;
+  font-weight: 500;
+}
+.typ.aktiv .typ-text { color: #b0b5bc; }
+
+/* ── Eingaben ── */
+.feld { margin-bottom: 28px; }
+.feld:last-child { margin-bottom: 0; }
+.feld-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.feld-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--anthrazit);
+}
+.feld-wert {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--gold);
+  white-space: nowrap;
+}
+input[type=range] {
+  width: 100%;
+  accent-color: var(--gold);
+  height: 28px;
+  cursor: pointer;
+}
+input[type=number] {
+  width: 100%;
+  border: 2px solid var(--rahmen);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--anthrazit);
+  background: #fafafa;
+  transition: border-color .2s;
+}
+input[type=number]:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: #fff;
+}
+.feld-sub {
+  font-size: 12px;
+  color: var(--grau);
+  margin-top: 7px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── Erfahrungswerte-Box ── */
+.erfahrung {
+  border-left: 4px solid var(--gold);
+  background: var(--card);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  font-weight: 500;
+}
+.erfahrung strong { color: var(--anthrazit); font-weight: 800; }
+.erfahrung a { color: var(--gold); font-weight: 700; text-decoration: none; }
+.erfahrung a:hover { text-decoration: underline; }
+
+/* ── Ergebnis-Block ── */
+.ergebnis {
+  background: var(--anthrazit);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 24px rgba(47,52,58,.18);
+}
+.ergebnis h2 {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+.erg-zeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-size: 14px;
+  color: #9aa0a8;
+  font-weight: 500;
+}
+.erg-zeile .erg-wert {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.erg-zeile.haupt .erg-wert {
+  color: var(--gold);
+  font-size: 26px;
+}
+.erg-fazit {
+  margin-top: 26px;
+  border-left: 4px solid var(--gold);
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #c8cdd4;
+  font-style: italic;
+  font-weight: 500;
+}
+.erg-steuer {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #5a6068;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* ── PDF-Button im Ergebnis ── */
+.btn-pdf {
+  display: inline-block;
+  margin-top: 26px;
+  background: rgba(255,255,255,.1);
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 6px;
+  padding: 13px 28px;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.btn-pdf:hover {
+  background: rgba(200,163,90,.2);
+  border-color: var(--gold);
+}
+.btn-pdf-hint {
+  font-size: 11px;
+  color: #5a6068;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* ── CTA-Bereich ── */
+.cta-bereich { text-align: center; padding: 32px 0 8px; }
+.cta {
+  display: inline-block;
+  background: var(--anthrazit);
+  color: #ffffff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 20px 44px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.cta:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,163,90,.3);
+}
+.cta.gold {
+  background: var(--gold);
+  color: var(--anthrazit);
+  font-size: 16px;
+  padding: 22px 48px;
+}
+.cta.gold:hover {
+  background: var(--gold-dark);
+  color: #ffffff;
+}
+.cta-hinweis {
+  font-size: 12px;
+  color: var(--grau);
+  margin-top: 14px;
+  font-weight: 500;
+}
+.cta-signatur {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--anthrazit);
+  font-weight: 500;
+}
+.cta-signatur strong { color: var(--gold); font-weight: 800; }
+.cta-suchprofil {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cta-suchprofil a { color: var(--gold); text-decoration: none; }
+.cta-suchprofil a:hover { text-decoration: underline; }
+
+/* ── PS ── */
+.ps {
+  border-left: 4px solid var(--gold);
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #666;
+  font-style: italic;
+  font-weight: 500;
+  margin-top: 44px;
+}
+
+/* ── Footer ── */
+footer {
+  background: var(--anthrazit);
+  color: #6a7078;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+  padding: 40px 24px;
+  font-weight: 500;
+}
+footer .claim {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+footer a { color: #9aa0a8; text-decoration: none; }
+footer a:hover { color: var(--gold); }
+
+/* ── Druckansicht ── */
+#druck { display: none; }
+@media print {
+  body > * { display: none !important; }
+  #druck {
+    display: block !important;
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #druck .d-kopf {
+    border-bottom: 3px solid #111111;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  #druck .d-logo { font-size: 15px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; }
+  #druck .d-logo span { color: #C8A35A; }
+  #druck .d-datum { font-size: 12px; color: #999999; }
+  #druck h1 { font-size: 26px; font-weight: 900; margin-bottom: 4px; }
+  #druck .d-typ { font-size: 13px; color: #a67c2d; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 22px; }
+  #druck table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+  #druck th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #a67c2d; padding: 14px 0 6px; border-bottom: 1px solid #dddddd; }
+  #druck td { padding: 7px 0; font-size: 14px; border-bottom: 1px solid #eeeeee; }
+  #druck td:last-child { text-align: right; font-weight: 700; }
+  #druck .d-haupt td { font-size: 17px; font-weight: 900; border-top: 2px solid #111111; border-bottom: 2px solid #111111; }
+  #druck .d-haupt td:last-child { color: #a67c2d; }
+  #druck .d-fazit { border-left: 4px solid #C8A35A; padding-left: 16px; font-style: italic; font-size: 14px; line-height: 21px; margin-bottom: 22px; }
+  #druck .d-fuss { font-size: 10px; color: #999999; line-height: 15px; border-top: 1px solid #dddddd; padding-top: 12px; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .topbar { padding: 14px 20px; }
+  .wrap { padding: 36px 18px 64px; }
+  h1 { font-size: 30px; }
+  .block, .ergebnis { padding: 24px 20px; }
+  .cta { display: block; width: 100%; text-align: center; }
+  .cta.gold { display: block; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typ, .cta, .btn-pdf { transition: none; }
+  .cta:hover { transform: none; }
+}
